@@ -77,7 +77,7 @@
    2) BASE
    ====================================================================== */
 *,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; scroll-padding-top:var(--alto-nav); scrollbar-gutter:stable; }
+html{ scroll-behavior:smooth; scroll-padding-top:var(--alto-nav); }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation:none !important; transition:none !important;} }
 
 body{
@@ -628,6 +628,9 @@ body{ font-weight:400; font-size:1.0625rem; }
 .wa-flotante{ transition:opacity .3s ease, visibility .3s; }
 .wa-flotante.escondido{ opacity:0; visibility:hidden; }
 @media (max-width:900px){ .asistente{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:900px){ .hero__grid{ grid-template-columns:minmax(0,1fr); } }
+@media (max-width:359px){ .hero__pilares{ grid-template-columns:minmax(0,1fr); } .hero__pilares li, .hero__pilares li:first-child{ flex-direction:row; padding-left:0; border-left:0; text-align:left; } }
+@media (max-width:560px){ .asistente__boton, .sobre-mi__texto .boton{ width:100%; } .asistente__nota{ text-align:center; margin-inline:auto; } .hero__pilares li:first-child{ padding-left:6px; } }
 @media (max-width:560px){ .hero__pilares li{ letter-spacing:0; padding-inline:6px; text-transform:none; font-size:.875rem; } }
 </style>
 </head>
