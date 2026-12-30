@@ -910,30 +910,25 @@ body{ font-weight:400; font-size:1.0625rem; }
           <p class="campo__error" id="e-detalles"></p>
         </div>
         <div class="campo-doble">
-          <div class="campo"><label for="f-nombre">Nombre completo *</label><input type="text" id="f-nombre" autocomplete="name" required aria-describedby="e-nombre"><p class="campo__error" id="e-nombre"></p></div>
+          <div class="campo"><label for="f-nombre">Tu nombre *</label><input type="text" id="f-nombre" autocomplete="name" required aria-describedby="e-nombre"><p class="campo__error" id="e-nombre"></p></div>
           <div class="campo"><label for="f-empresa">Empresa o proyecto</label><input type="text" id="f-empresa" autocomplete="organization" aria-describedby="e-empresa"><p class="campo__error" id="e-empresa"></p></div>
         </div>
-        <div class="campo-doble">
-          <div class="campo"><label for="f-email">Correo electrónico *</label><input type="email" id="f-email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="campo__error" id="e-email"></p></div>
-          <div class="campo"><label for="f-tel">Teléfono / WhatsApp *</label><input type="tel" id="f-tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-tel"><p class="campo__error" id="e-tel"></p></div>
-        </div>
-
         <div class="campo campo--check">
           <label for="f-privacidad"><input type="checkbox" id="f-privacidad" required aria-describedby="e-privacidad"><span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a> *</span></label>
           <p class="campo__error" id="e-privacidad"></p>
         </div>
 
         <div class="form-acciones">
-          <button type="submit" class="boton" id="btn-enviar">Enviar solicitud <svg class="icono" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button type="submit" class="boton" id="btn-enviar">Continuar en WhatsApp <svg class="icono" aria-hidden="true"><use href="#i-arrow"/></svg></button>
         </div>
       </form>
 
-      <p class="form-nota" id="form-nota">Respondo en menos de 24 horas laborables. Tus datos solo se usan para contactarte sobre este proyecto.</p>
+      <p class="form-nota" id="form-nota">Se abrirá WhatsApp con tu mensaje escrito. Esta web no guarda tus datos.</p>
 
       <div class="exito" id="exito" hidden>
         <svg class="icono" aria-hidden="true"><use href="#i-check-circle"/></svg>
-        <h3 tabindex="-1">¡Solicitud recibida!</h3>
-        <p>Gracias por contactarme. Analizaré la información y me pondré en contacto contigo en menos de 24 horas laborables para agendar nuestra sesión.</p>
+        <h3 tabindex="-1">Ya casi está</h3>
+        <p>Pulsa enviar en WhatsApp para que me llegue tu mensaje. Si no se ha abierto, <a id="abrir-wa" style="text-decoration:underline;font-weight:600" href="https://wa.me/34868353668" target="_blank" rel="noopener">ábrelo aquí</a>.</p>
       </div>
     </div>
   </div>
@@ -1082,8 +1077,6 @@ body{ font-weight:400; font-size:1.0625rem; }
   }
 
   // Formulario
-  var reEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-
   var form = document.getElementById('formulario');
 
   function marcarError(campo, mensaje){
@@ -1100,12 +1093,11 @@ body{ font-weight:400; font-size:1.0625rem; }
 
   function validarFormulario(){
     var primero = null;
-    ['f-detalles','f-nombre','f-email','f-tel'].forEach(function(id){
+    ['f-detalles','f-nombre'].forEach(function(id){
       var c = document.getElementById(id);
       var valor = c.value.trim();
       var mensaje = '';
       if (!valor){ mensaje = 'Completa este campo para enviar.'; }
-      else if (c.type === 'email' && !reEmail.test(valor)){ mensaje = 'Revisa el formato del correo electrónico.'; }
       if (mensaje){ marcarError(c, mensaje); if (!primero) primero = c; }
       else { limpiarError(c); }
     });
@@ -1119,50 +1111,23 @@ body{ font-weight:400; font-size:1.0625rem; }
     c.addEventListener(c.type === 'checkbox' ? 'change' : 'input', function(){ if (c.closest('.campo').querySelector('.campo__error')) limpiarError(c); });
   });
 
-  // Envío por FormSubmit: llega al mail de destino
-  // El destino va escrito al revés para que los bots que leen el código no lo encuentren
-  var destinoForm = 'https://formsubmit.co/ajax/' + 'moc.liamg@888imimsirap'.split('').reverse().join('');
-  var btnEnviar = document.getElementById('btn-enviar');
-  var nota = document.getElementById('form-nota');
-  var textoNota = nota.textContent;
-
+  // El formulario abre WhatsApp con el mensaje escrito: ningún dato pasa por otro servicio
   function valorDe(id){ return document.getElementById(id).value.trim(); }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
     if (!validarFormulario()){ return; }
-    btnEnviar.disabled = true;
-    nota.classList.remove('form-nota--error');
-    nota.textContent = 'Enviando…';
-
-    fetch(destinoForm, {
-      method:'POST',
-      headers:{ 'Content-Type':'application/json', 'Accept':'application/json' },
-      body: JSON.stringify({
-        _subject: 'Nueva consulta web: ' + valorDe('f-nombre'),
-        _template: 'table',
-        'Qué necesita': valorDe('f-detalles'),
-        Nombre: valorDe('f-nombre'),
-        Empresa: valorDe('f-empresa') || '—',
-        email: valorDe('f-email'),
-        Teléfono: valorDe('f-tel'),
-        'Acepta privacidad': 'Sí'
-      })
-    }).then(function(r){
-      if (!r.ok){ throw new Error('HTTP ' + r.status); }
-      form.hidden = true;
-      nota.hidden = true;
-      var exito = document.getElementById('exito');
-      exito.hidden = false;
-      exito.scrollIntoView({ block:'center' });
-      exito.querySelector('h3').focus({ preventScroll:true });
-    }).catch(function(){
-      btnEnviar.disabled = false;
-      nota.classList.add('form-nota--error');
-      nota.textContent = 'No se pudo enviar. Prueba de nuevo o escríbeme por WhatsApp al +34 868 353 668.';
-    }).finally(function(){
-      if (!nota.classList.contains('form-nota--error') && !nota.hidden){ nota.textContent = textoNota; }
-    });
+    var empresa = valorDe('f-empresa');
+    var mensaje = 'Hola Laura, soy ' + valorDe('f-nombre') + (empresa ? ' (' + empresa + ')' : '') + '.\n\n' + valorDe('f-detalles');
+    var enlace = 'https://wa.me/34868353668?text=' + encodeURIComponent(mensaje.slice(0, 1500));
+    document.getElementById('abrir-wa').href = enlace;
+    window.open(enlace, '_blank', 'noopener');
+    form.hidden = true;
+    document.getElementById('form-nota').hidden = true;
+    var exito = document.getElementById('exito');
+    exito.hidden = false;
+    exito.scrollIntoView({ block:'center' });
+    exito.querySelector('h3').focus({ preventScroll:true });
   });
 
   document.addEventListener('keydown', function(e){
