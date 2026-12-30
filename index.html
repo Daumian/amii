@@ -340,7 +340,7 @@ section{ padding:clamp(80px,12vh,136px) 0; position:relative; }
 .servicio:hover{ border-color:var(--crema-400); transform:translateY(-4px); box-shadow:0 34px 60px -44px rgba(44,53,43,.4); }
 @supports (grid-template-rows:subgrid){
   @media (min-width:961px){
-    .servicio{ display:grid; grid-row:span 6; grid-template-rows:subgrid; row-gap:16px; }
+    .servicio{ display:grid; grid-row:span 7; grid-template-rows:subgrid; row-gap:16px; }
   }
 }
 .servicio__icono{
@@ -632,6 +632,8 @@ body{ font-weight:400; font-size:1.0625rem; }
 @media (max-width:359px){ .hero__pilares{ grid-template-columns:minmax(0,1fr); } .hero__pilares li, .hero__pilares li:first-child{ flex-direction:row; padding-left:0; border-left:0; text-align:left; } }
 @media (max-width:560px){ .asistente__boton, .sobre-mi__texto .boton{ width:100%; } .asistente__nota{ text-align:center; margin-inline:auto; } .hero__pilares li:first-child{ padding-left:6px; } }
 @media (max-width:560px){ .hero__pilares li{ letter-spacing:0; padding-inline:6px; text-transform:none; font-size:.875rem; } }
+.servicio__mas{ align-self:end; justify-self:start; padding:10px 0; color:var(--oliva-700); text-decoration:underline; text-underline-offset:5px; }
+.servicio__mas:hover{ color:var(--charcoal); }
 </style>
 </head>
 <body>
@@ -798,6 +800,7 @@ body{ font-weight:400; font-size:1.0625rem; }
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg> Adaptadas al móvil y rápidas de cargar.</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg> Formulario y botón de WhatsApp para que te contacten fácil.</li>
         </ul>
+        <a class="servicio__mas" href="paginas-web-murcia.html">Páginas web en Murcia</a>
       </article>
 
       <article class="servicio revelar" style="--retardo:.12s">
@@ -811,6 +814,7 @@ body{ font-weight:400; font-size:1.0625rem; }
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg> Asistente de WhatsApp y otras tareas repetitivas, con IA.</li>
           <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg> Conectar tus herramientas para que ningún cliente se pierda.</li>
         </ul>
+        <a class="servicio__mas" href="asistente-whatsapp-murcia.html">Asistente de WhatsApp en Murcia</a>
       </article>
 
       <article class="servicio revelar" style="--retardo:.24s">
@@ -981,7 +985,8 @@ body{ font-weight:400; font-size:1.0625rem; }
       <div>
         <h4>Navegación</h4>
         <ul>
-          <li><a href="#asistente">Asistente de WhatsApp</a></li>
+          <li><a href="asistente-whatsapp-murcia.html">Asistente de WhatsApp</a></li>
+          <li><a href="paginas-web-murcia.html">Páginas web</a></li>
           <li><a href="#servicios">Servicios</a></li>
           <li><a href="#testimonios">Clientes</a></li>
           <li><a href="#sobre-mi">Sobre mí</a></li>
