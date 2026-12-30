@@ -634,6 +634,15 @@ body{ font-weight:400; font-size:1.0625rem; }
 @media (max-width:560px){ .hero__pilares li{ letter-spacing:0; padding-inline:6px; text-transform:none; font-size:.875rem; } }
 .servicio__mas{ align-self:end; justify-self:start; padding:10px 0; color:var(--oliva-700); text-decoration:underline; text-underline-offset:5px; }
 .servicio__mas:hover{ color:var(--charcoal); }
+
+/* Promo de enero: se retira sola el 1 de febrero de 2027 */
+.promo{ background:var(--arcilla-suave); padding-block:clamp(32px,5vw,56px); }
+.promo__fila{ display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:clamp(20px,4vw,56px); }
+.promo__precio{ margin:0; white-space:nowrap; color:var(--oliva-900); font-weight:500; font-size:1.15rem; }
+.promo__precio strong{ font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:clamp(4rem,8vw,6.2rem); line-height:.85; font-variant-numeric:lining-nums; }
+.promo__texto h2{ margin:0 0 8px; font-family:'Cormorant Garamond',Georgia,serif; font-weight:500; font-size:clamp(1.6rem,2.6vw,2.2rem); line-height:1.12; color:var(--charcoal); text-wrap:balance; }
+.promo__texto p{ margin:0; color:var(--charcoal); }
+@media (max-width:860px){ .promo__fila{ grid-template-columns:1fr; justify-items:center; text-align:center; } }
 </style>
 </head>
 <body>
@@ -758,6 +767,18 @@ body{ font-weight:400; font-size:1.0625rem; }
 </section>
 
 <!-- ASISTENTE DE WHATSAPP: servicio principal, con la demo real -->
+<section id="promo" class="promo" aria-labelledby="promo-t">
+  <div class="contenedor promo__fila">
+    <p class="promo__precio"><strong>300 €</strong> <span>+ IVA</span></p>
+    <div class="promo__texto">
+      <h2 id="promo-t">Tu página web en enero, con la ficha de Google Maps de regalo</h2>
+      <p>10 plazas, hasta el 31 de enero de 2027.</p>
+    </div>
+    <a href="https://wa.me/34868353668?text=Hola%20Laura%2C%20quiero%20una%20plaza%20de%20la%20promo%20de%20enero.%20Mi%20negocio%20es%3A%20" class="boton" target="_blank" rel="noopener"><svg class="icono" aria-hidden="true"><use href="#i-whatsapp"/></svg> Quiero una plaza</a>
+  </div>
+</section>
+<script>if (new Date() >= new Date('2027-02-01T00:00:00+01:00')) document.getElementById('promo').remove();</script>
+
 <section id="asistente" class="sec--oscura">
   <div class="contenedor asistente">
     <div class="revelar">
@@ -949,7 +970,7 @@ body{ font-weight:400; font-size:1.0625rem; }
       </details>
       <details>
         <summary>¿Cuáles son tus precios?</summary>
-        <p>Trabajo por proyecto cerrado, no por horas. Los precios empiezan desde 300 € y dependen de lo que necesites. En la primera llamada te doy un presupuesto cerrado y, según el proyecto, podemos repartir el pago en cuotas. Todo queda por escrito.</p>
+        <p>Trabajo por proyecto cerrado, no por horas. Los precios empiezan desde 300 € y dependen de lo que necesites. En la primera videollamada te doy un presupuesto cerrado y, según el proyecto, podemos repartir el pago en cuotas. Todo queda por escrito.</p>
       </details>
       <details>
         <summary>¿El asistente de WhatsApp sustituye a una persona?</summary>
@@ -957,7 +978,7 @@ body{ font-weight:400; font-size:1.0625rem; }
       </details>
       <details>
         <summary>¿Cómo trabajas?</summary>
-        <p>En remoto y con un método ordenado, desde mi estudio en casa o desde donde esté de viaje. Las llamadas son cortas y bien preparadas: nunca más de 30 minutos. Soy mamá y neurodivergente, y eso me ha hecho especialmente organizada, directa y detallista. Trabajo de forma family friendly: lo que no cabe en la llamada lo dejamos por escrito, con plazos claros.</p>
+        <p>En remoto y con un método ordenado, desde mi estudio en casa o desde donde esté de viaje. Las videollamadas son cortas y bien preparadas: nunca más de 30 minutos. Soy mamá y neurodivergente, y eso me ha hecho especialmente organizada, directa y detallista. Trabajo de forma family friendly: lo que no cabe en la llamada lo dejamos por escrito, con plazos claros.</p>
       </details>
       <details>
         <summary>¿Quién hace el trabajo exactamente?</summary>
